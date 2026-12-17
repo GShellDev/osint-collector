@@ -1,0 +1,39 @@
+{
+  "bin": {
+    "osint-collector": "dist/src/adapters/cli/main.js"
+  },
+  "description": "Sistema de coleta OSINT de fontes públicas (web, APIs e feeds) em arquitetura de portas e adaptadores, com proveniência, salvaguardas responsáveis e ferramentas de integração.",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "osint-collector",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "collect": "node dist/src/adapters/cli/main.js collect",
+    "list-collectors": "node dist/src/adapters/cli/main.js list-collectors",
+    "test": "npm run build && node --test \"dist/tests/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:integration": "playwright test",
+    "setup:browser": "playwright install chromium"
+  },
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  },
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  }
+}
