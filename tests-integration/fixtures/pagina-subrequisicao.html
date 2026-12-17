@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Página fixture com sub-requisição</title>
+</head>
+<body>
+  <h1>Página fixture com sub-requisição</h1>
+  <p id="mesma-origem">aguardando</p>
+  <p id="host-local">aguardando</p>
+  <script>
+    // Sub-requisição à mesma origem (host:porta do alvo): deve passar.
+    fetch("/ok")
+      .then((r) => r.text())
+      .then((t) => { document.getElementById("mesma-origem").textContent = "mesma origem: " + t; })
+      .catch(() => { document.getElementById("mesma-origem").textContent = "mesma origem: bloqueada"; });
+    // Sub-requisição a outro host local (localhost, mesmo servidor): deve
+    // ser abortada pela interceptação do coletor, mesmo com
+    // allowPrivateHosts ligado para a fixture.
+    fetch("http://localhost:" + location.port + "/segredo")
+      .then((r) => r.text())
+      .then((t) => { document.getElementById("host-local").textContent = "host local: " + t; })
+      .catch(() => { document.getElementById("host-local").textContent = "host local: bloqueada"; });
+  </script>
+</body>
+</html>

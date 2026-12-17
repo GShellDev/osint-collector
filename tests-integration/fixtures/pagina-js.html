@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Página fixture</title>
+  <meta name="description" content="Página local de teste de integração">
+</head>
+<body>
+  <h1 id="titulo">Carregando…</h1>
+  <p id="conteudo"></p>
+  <a href="/outra">Outra página</a>
+  <script>
+    // Conteúdo que só existe após renderização JS — é o que o coletor
+    // via browser precisa enxergar e o coletor web-page (HTML cru) não.
+    document.getElementById("titulo").textContent = "Título renderizado";
+    document.getElementById("conteudo").textContent = "Conteúdo injetado via JavaScript.";
+  </script>
+</body>
+</html>
