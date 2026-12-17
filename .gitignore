@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.log
+
+# Segredos: nunca versionar. Só o modelo .env.example é versionado.
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
